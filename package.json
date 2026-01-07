@@ -1,0 +1,74 @@
+{
+  "name": "city-ai",
+  "private": true,
+  "version": "1.0.1",
+  "description": "99 Noches - Survival Game",
+  "author": "Antonio",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "dev:party": "partykit dev",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:party\"",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "deploy:party": "partykit deploy",
+    "electron:dev": "cross-env NODE_ENV=development electron .",
+    "electron:build": "npm run build && electron-builder --win",
+    "electron:pack": "npm run build && electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "com.cityai.99noches",
+    "productName": "99 Noches",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "asar": true,
+    "publish": null
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "cross-env": "^7.0.3",
+    "electron": "^39.2.6",
+    "electron-builder": "^24.9.1",
+    "partykit": "^0.0.115",
+    "png-to-ico": "^3.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.4.2",
+    "@supabase/supabase-js": "^2.86.2",
+    "electron-squirrel-startup": "^1.0.1",
+    "partysocket": "^1.1.6",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "three": "^0.181.2",
+    "zustand": "^5.0.9"
+  }
+}
